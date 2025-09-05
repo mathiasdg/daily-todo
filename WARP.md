@@ -12,22 +12,12 @@ This is a Nuxt.js 4 application configured as a minimal starter project. The pro
 ```bash
 # Install dependencies (project uses Bun)
 bun install
-
-# Alternative package managers also supported
-npm install
-pnpm install 
-yarn install
 ```
 
 ### Development Server
 ```bash
 # Start development server (http://localhost:3000)
 bun run dev
-
-# Alternative commands
-npm run dev
-pnpm dev
-yarn dev
 ```
 
 ### Build and Production
@@ -77,9 +67,23 @@ The project includes these key modules:
 - **`package.json`**: Dependencies and scripts - currently minimal but may expand
 - **`tsconfig.json`**: TypeScript project references setup for Nuxt's internal structure
 
+## MCP Servers
+
+When working with this project, make use of available MCP (Model Context Protocol) servers for enhanced development experience:
+
+### Recommended MCP Servers
+- **Nuxt MCP Server**: Use if available for Nuxt-specific context and assistance
+- **TypeScript MCP Server**: Use if available for TypeScript language support and IntelliSense
+
+### Documentation
+- **Always reference the latest official Nuxt v4 documentation**: https://nuxt.com/docs
+- Nuxt 4 introduces breaking changes from v3, so ensure you're using v4-specific examples and patterns
+- Check the migration guide when upgrading or referencing older examples
+
 ## Development Notes
 
 - This appears to be a fresh Nuxt project with minimal customization
 - No custom pages, components, or layouts are currently defined
 - The project structure suggests it's ready for expansion into a full application
 - Bun is the preferred package manager based on the lock file presence
+- When adding new features, follow Nuxt 4 conventions and patterns from the official documentation
