@@ -1,90 +1,105 @@
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 p-6">
-    <NuxtRouteAnnouncer />
-    <div class="max-w-2xl mx-auto">
-      <h1 class="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-8 text-center tracking-tight">
-        Dagelijkse Todo
-      </h1>
-      
-      <!-- Add new todo form -->
-      <form @submit.prevent="addTodo" class="mb-8">
-        <div class="flex gap-3 p-6 bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg border border-white/20">
-          <input 
-            v-model="newTodoText" 
-            type="text" 
-            placeholder="Voeg nieuwe taak toe..." 
-            class="flex-1 px-4 py-3 bg-white/50 border border-gray-200/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400/50 focus:border-transparent transition-all duration-200 placeholder:text-gray-400"
-            required
-          >
+  <div :class="isDark ? 'dark' : ''" class="min-h-screen transition-all duration-500">
+    <div class="min-h-screen bg-gradient-to-br from-slate-50 via-cyan-50 to-teal-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 p-6 transition-all duration-500">
+      <NuxtRouteAnnouncer />
+      <div class="max-w-2xl mx-auto">
+        <!-- Header with theme toggle -->
+        <div class="flex items-center justify-between mb-8">
+          <h1 class="text-4xl font-bold bg-gradient-to-r from-cyan-600 to-teal-600 dark:from-cyan-400 dark:to-teal-400 bg-clip-text text-transparent text-center tracking-tight animate-gradient-shift flex-1">
+            Dagelijkse Taken ⚡
+          </h1>
           <button 
-            type="submit" 
-            class="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-xl hover:from-blue-600 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-400/50 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105 font-medium"
+            @click="toggleDarkMode" 
+            class="ml-6 p-3 bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl shadow-lg border border-white/20 dark:border-slate-700/20 hover:scale-110 transition-all duration-300 group hover:rotate-180 animate-pulse-glow"
+            title="Wissel thema"
           >
-            ➕ Toevoegen
+            <div v-if="isDark" class="text-2xl animate-bounce">🌙</div>
+            <div v-else class="text-2xl animate-bounce">☀️</div>
           </button>
         </div>
-      </form>
 
-      <!-- Niet Klaar (Incomplete) Section -->
-      <div class="mb-10">
-        <div class="flex items-center gap-3 mb-6">
-          <div class="w-8 h-8 bg-gradient-to-r from-orange-400 to-red-500 rounded-full flex items-center justify-center">
-            <span class="text-white text-sm font-bold">{{ incompleteTodos.length }}</span>
-          </div>
-          <h2 class="text-2xl font-bold text-gray-700">Niet Klaar</h2>
-        </div>
-        <div class="space-y-3">
-          <div 
-            v-for="todo in incompleteTodos" 
-            :key="todo.id" 
-            class="group flex items-center p-5 bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg border border-white/20 transition-all duration-300 hover:shadow-xl hover:scale-[1.02] hover:bg-white/90 todo-item"
-          >
+        <!-- Add new todo form -->
+        <form @submit.prevent="addTodo" class="mb-8">
+          <div class="flex gap-3 p-6 bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 dark:border-slate-700/20 animate-float">
             <input 
-              type="checkbox" 
-              :checked="todo.completed" 
-              @change="toggleTodo(todo.id)" 
-              class="mr-4 w-6 h-6 text-blue-600 rounded-lg focus:ring-2 focus:ring-blue-400/50 transition-all duration-200 checkbox-custom"
+              v-model="newTodoText" 
+              type="text" 
+              placeholder="Voeg een nieuwe taak toe..." 
+              class="flex-1 px-4 py-3 bg-white/50 dark:bg-slate-700/50 border border-gray-200/50 dark:border-slate-600/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-400/50 focus:border-transparent transition-all duration-300 placeholder:text-gray-400 dark:placeholder:text-slate-400 text-gray-800 dark:text-slate-200"
+              required
             >
-            <span class="flex-1 text-gray-800 font-medium group-hover:text-gray-900 transition-colors">{{ todo.text }}</span>
-            <div class="w-3 h-3 bg-orange-400 rounded-full opacity-60 group-hover:opacity-100 transition-opacity"></div>
-          </div>
-          <div v-if="incompleteTodos.length === 0" class="text-center py-12">
-            <div class="text-6xl mb-4">🎉</div>
-            <div class="text-xl font-semibold text-gray-600 mb-2">Geweldig werk!</div>
-            <div class="text-gray-500">Alle taken zijn voltooid!</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Klaar (Completed) Section -->
-      <div v-if="completedTodos.length > 0">
-        <div class="flex items-center gap-3 mb-6">
-          <div class="w-8 h-8 bg-gradient-to-r from-green-400 to-emerald-500 rounded-full flex items-center justify-center">
-            <span class="text-white text-sm font-bold">{{ completedTodos.length }}</span>
-          </div>
-          <h2 class="text-2xl font-bold text-green-600">Klaar</h2>
-        </div>
-        <div class="space-y-3">
-          <div 
-            v-for="todo in completedTodos" 
-            :key="todo.id" 
-            class="group flex items-center p-5 bg-gradient-to-r from-green-50/80 to-emerald-50/80 backdrop-blur-sm rounded-2xl shadow-lg border border-green-200/30 transition-all duration-500 slide-down hover:shadow-xl hover:scale-[1.02]"
-          >
-            <input 
-              type="checkbox" 
-              :checked="todo.completed" 
-              @change="toggleTodo(todo.id)" 
-              class="mr-4 w-6 h-6 text-green-600 rounded-lg focus:ring-2 focus:ring-green-400/50 transition-all duration-200 checkbox-custom"
-            >
-            <span class="flex-1 text-green-700/80 line-through font-medium group-hover:text-green-700 transition-colors">{{ todo.text }}</span>
-            <div class="w-3 h-3 bg-green-400 rounded-full opacity-60 mr-3"></div>
             <button 
-              @click="deleteTodo(todo.id)" 
-              class="w-8 h-8 bg-red-100 hover:bg-red-200 text-red-500 hover:text-red-700 rounded-full transition-all duration-200 flex items-center justify-center opacity-0 group-hover:opacity-100 hover:scale-110"
-              title="Verwijder taak"
+              type="submit" 
+              class="px-8 py-3 bg-gradient-to-r from-cyan-500 to-teal-600 dark:from-cyan-400 dark:to-teal-500 text-white rounded-xl hover:from-cyan-600 hover:to-teal-700 dark:hover:from-cyan-300 dark:hover:to-teal-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/50 transition-all duration-300 shadow-lg hover:shadow-2xl transform hover:scale-110 font-medium animate-pulse-glow group"
             >
-              🗑️
+              <span class="group-hover:animate-spin inline-block">➕</span>
             </button>
+          </div>
+        </form>
+
+        <!-- Te Doen (Incomplete) Section -->
+        <div class="mb-10">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 bg-gradient-to-r from-amber-400 to-orange-500 dark:from-amber-300 dark:to-orange-400 rounded-full flex items-center justify-center shadow-lg animate-pulse">
+              <span class="text-white text-sm font-bold">{{ incompleteTodos.length }}</span>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-700 dark:text-slate-300">Te Doen</h2>
+          </div>
+          <div class="space-y-4">
+            <div 
+              v-for="todo in incompleteTodos" 
+              :key="todo.id" 
+              @click="toggleTodo(todo.id)"
+              class="group cursor-pointer flex items-center p-6 bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl shadow-lg border border-white/20 dark:border-slate-700/20 transition-all duration-500 hover:shadow-2xl hover:scale-[1.03] hover:bg-white/90 dark:hover:bg-slate-800/90 todo-item transform hover:rotate-1 active:scale-95"
+            >
+              <input 
+                type="checkbox" 
+                :checked="todo.completed" 
+                class="mr-5 w-7 h-7 text-cyan-600 dark:text-cyan-400 rounded-xl focus:ring-2 focus:ring-cyan-400/50 transition-all duration-300 checkbox-custom pointer-events-none"
+                readonly
+              >
+              <span class="flex-1 text-gray-800 dark:text-slate-200 font-medium group-hover:text-gray-900 dark:group-hover:text-slate-100 transition-colors text-lg">{{ todo.text }}</span>
+              <div class="w-4 h-4 bg-gradient-to-r from-amber-400 to-orange-500 dark:from-amber-300 dark:to-orange-400 rounded-full opacity-60 group-hover:opacity-100 transition-all duration-300 group-hover:animate-ping"></div>
+            </div>
+            <div v-if="incompleteTodos.length === 0" class="text-center py-16 celebration">
+              <div class="text-8xl mb-6 animate-bounce">🎉</div>
+              <div class="text-2xl font-bold text-gray-600 dark:text-slate-400 mb-3 animate-pulse">Fantastisch!</div>
+              <div class="text-lg text-gray-500 dark:text-slate-500">Alle taken zijn voltooid!</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Voltooid (Completed) Section -->
+        <div v-if="completedTodos.length > 0">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 bg-gradient-to-r from-emerald-400 to-green-500 dark:from-emerald-300 dark:to-green-400 rounded-full flex items-center justify-center shadow-lg animate-pulse">
+              <span class="text-white text-sm font-bold">{{ completedTodos.length }}</span>
+            </div>
+            <h2 class="text-2xl font-bold text-emerald-600 dark:text-emerald-400">Voltooid</h2>
+          </div>
+          <div class="space-y-4">
+            <div 
+              v-for="todo in completedTodos" 
+              :key="todo.id" 
+              @click="toggleTodo(todo.id)"
+              class="group cursor-pointer flex items-center p-6 bg-gradient-to-r from-emerald-400/90 to-green-500/90 dark:from-emerald-600/80 dark:to-green-700/80 backdrop-blur-sm rounded-2xl shadow-xl border border-emerald-300/50 dark:border-emerald-500/30 transition-all duration-700 animate-slide-down hover:shadow-2xl hover:scale-[1.03] transform hover:-rotate-1 active:scale-95"
+            >
+              <input 
+                type="checkbox" 
+                :checked="todo.completed" 
+                class="mr-5 w-7 h-7 text-white rounded-xl focus:ring-2 focus:ring-white/50 transition-all duration-300 checkbox-custom-completed pointer-events-none"
+                readonly
+              >
+              <span class="flex-1 text-white dark:text-emerald-50 font-medium group-hover:text-emerald-50 transition-colors text-lg">{{ todo.text }}</span>
+              <div class="w-4 h-4 bg-white/80 rounded-full opacity-80 group-hover:opacity-100 transition-all duration-300 group-hover:animate-ping mr-4"></div>
+              <button 
+                @click.stop="deleteTodo(todo.id)" 
+                title="Verwijder taak"
+                class="w-10 h-10 bg-red-100/90 hover:bg-red-200/90 text-red-600 hover:text-red-800 rounded-full transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100 hover:scale-125 transform hover:rotate-12"
+              >
+                🗑️
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -93,14 +108,15 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 
 // Reactive data
 const newTodoText = ref('')
+const isDark = ref(false)
 const todos = ref([
   { id: 1, text: 'Boodschappen doen', completed: false },
-  { id: 2, text: 'Email beantwoorden', completed: false },
-  { id: 3, text: 'Sport oefeningen', completed: true },
+  { id: 2, text: 'E-mails beantwoorden', completed: false },
+  { id: 3, text: 'Sportoefeningen doen', completed: true },
 ])
 
 // Computed properties
@@ -111,6 +127,12 @@ const incompleteTodos = computed(() =>
 const completedTodos = computed(() => 
   todos.value.filter(todo => todo.completed)
 )
+
+// Dark mode setup
+onMounted(() => {
+  // Check for saved theme preference or default to light mode
+  isDark.value = localStorage.getItem('darkMode') === 'true'
+})
 
 // Methods
 const addTodo = () => {
@@ -135,29 +157,19 @@ const toggleTodo = (id) => {
 const deleteTodo = (id) => {
   todos.value = todos.value.filter(t => t.id !== id)
 }
+
+const toggleDarkMode = () => {
+  isDark.value = !isDark.value
+  localStorage.setItem('darkMode', isDark.value.toString())
+}
 </script>
 
 <style scoped>
-/* Slide down animation for completed items */
-.slide-down {
-  animation: slideDown 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-@keyframes slideDown {
-  from {
-    transform: translateY(-30px) scale(0.95);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0) scale(1);
-    opacity: 1;
-  }
-}
-
-/* Todo item hover effects */
+/* Todo item shine effect with enhanced animation */
 .todo-item {
   position: relative;
   overflow: hidden;
+  transform-style: preserve-3d;
 }
 
 .todo-item::before {
@@ -167,27 +179,33 @@ const deleteTodo = (id) => {
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-  transition: left 0.6s;
+  background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.4), rgba(20, 184, 166, 0.4), transparent);
+  transition: left 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
 }
 
 .todo-item:hover::before {
   left: 100%;
 }
 
-/* Custom checkbox styling */
+/* Enhanced 3D effect on hover */
+.todo-item:hover {
+  transform: perspective(1000px) rotateX(2deg) translateZ(10px);
+}
+
+/* Custom checkbox styling for incomplete tasks */
 .checkbox-custom {
   cursor: pointer;
   position: relative;
   appearance: none;
-  border: 2px solid #e5e7eb;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 2px solid #06b6d4;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .checkbox-custom:checked {
-  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  background: linear-gradient(135deg, #06b6d4, #14b8a6);
   border-color: transparent;
-  transform: scale(1.1);
+  transform: scale(1.15) rotate(360deg);
 }
 
 .checkbox-custom:checked::after {
@@ -198,14 +216,46 @@ const deleteTodo = (id) => {
   transform: translate(-50%, -50%) scale(1);
   color: white;
   font-weight: bold;
-  font-size: 14px;
-  animation: checkmark 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 16px;
+  animation: checkmark-bounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 }
 
-@keyframes checkmark {
+/* Custom checkbox styling for completed tasks */
+.checkbox-custom-completed {
+  cursor: pointer;
+  position: relative;
+  appearance: none;
+  border: 2px solid white;
+  background: rgba(255, 255, 255, 0.9);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.checkbox-custom-completed:checked {
+  background: linear-gradient(135deg, #10b981, #059669);
+  border-color: white;
+  transform: scale(1.15) rotate(-360deg);
+}
+
+.checkbox-custom-completed:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  animation: checkmark-bounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes checkmark-bounce {
   0% {
     transform: translate(-50%, -50%) scale(0) rotate(180deg);
     opacity: 0;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.3) rotate(90deg);
+    opacity: 0.8;
   }
   100% {
     transform: translate(-50%, -50%) scale(1) rotate(0deg);
@@ -213,81 +263,81 @@ const deleteTodo = (id) => {
   }
 }
 
-/* Glassmorphism effect enhancement */
-@supports (backdrop-filter: blur()) {
-  .bg-white\/80 {
-    backdrop-filter: blur(10px);
-  }
-  
-  .bg-gradient-to-r.from-green-50\/80 {
-    backdrop-filter: blur(8px);
-  }
-}
-
-/* Pulse animation for add button */
-@keyframes pulse-glow {
-  0%, 100% {
-    box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
-  }
-  50% {
-    box-shadow: 0 0 30px rgba(139, 92, 246, 0.6);
-  }
-}
-
-/* Floating animation for completed celebration */
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-/* Apply floating to celebration emoji */
-div:has(div:contains("🎉")) {
-  animation: float 2s ease-in-out infinite;
-}
-
-/* Gradient text animation */
-@keyframes gradient-shift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
+/* Enhanced gradient text background animation */
 h1 {
-  background-size: 200% 200%;
-  animation: gradient-shift 4s ease infinite;
+  background-size: 300% 300%;
 }
 
-/* Smooth transitions */
-.transition-all {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+/* Apply enhanced floating to celebration section */
+.celebration {
+  animation: celebration-float 3s ease-in-out infinite;
 }
 
-/* Custom scrollbar */
+@keyframes celebration-float {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  25% {
+    transform: translateY(-15px) scale(1.05);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.02);
+  }
+  75% {
+    transform: translateY(-20px) scale(1.08);
+  }
+}
+
+/* Custom scrollbar with theme support */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(6, 182, 212, 0.1);
   border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  background: linear-gradient(135deg, #06b6d4, #14b8a6);
   border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(6, 182, 212, 0.3);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  background: linear-gradient(135deg, #0891b2, #0d9488);
+  box-shadow: 0 4px 12px rgba(6, 182, 212, 0.5);
+}
+
+/* Dark mode scrollbar */
+.dark ::-webkit-scrollbar-track {
+  background: rgba(20, 184, 166, 0.1);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #0d9488, #14b8a6);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #0f766e, #10b981);
+}
+
+/* Enhanced button animations */
+.group:hover .group-hover\:animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+.group:hover .group-hover\:animate-ping {
+  animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Active state for task items */
+.todo-item:active {
+  transform: perspective(1000px) rotateX(-2deg) translateZ(-5px) scale(0.98);
+}
+
+/* Stagger animation for multiple items */
+.space-y-4 > * {
+  animation-delay: calc(var(--index, 0) * 0.1s);
 }
 </style>
