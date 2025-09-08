@@ -139,7 +139,7 @@ const completedTodos = computed(() =>
 // Dark mode setup
 onMounted(() => {
   // Check for saved theme preference or default to light mode
-  isDark.value = localStorage.getItem('darkMode') === 'true'
+  isDark.value = localStorage.getItem('darkMode')
 })
 
 // Methods
