@@ -13,13 +13,16 @@
           title="Wissel thema"
           @click="toggleDarkMode" 
           >
-            <div v-if="isDark" class="text-2xl">🌙</div>
-            <div v-else class="text-2xl">☀️</div>
+            <div v-if="isDark" class="text-2xl">☀️</div>
+            <div v-else class="text-2xl">🌙</div>
           </button>
         </div>
 
         <!-- Add new todo form -->
-        <form @submit.prevent="addTodo" class="mb-8">
+        <form
+          class="mb-8"
+          @submit.prevent="addTodo"
+          >
           <div class="flex gap-3 p-6 bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 dark:border-slate-700/20">
             <input 
               v-model="newTodoText" 
@@ -139,7 +142,7 @@ const completedTodos = computed(() =>
 // Dark mode setup
 onMounted(() => {
   // Check for saved theme preference or default to light mode
-  isDark.value = localStorage.getItem('darkMode')
+  isDark.value = localStorage.getItem('darkMode') === 'true'
 })
 
 // Methods
