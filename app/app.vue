@@ -6,31 +6,31 @@
         <!-- Header with theme toggle -->
         <div class="flex items-center justify-between mb-8">
           <h1 class="text-4xl font-bold bg-gradient-to-r from-cyan-600 to-teal-600 dark:from-cyan-400 dark:to-teal-400 bg-clip-text text-transparent text-center tracking-tight animate-gradient-shift flex-1">
-            Dagelijkse Taken ⚡
+            Dagelijkse Taken
           </h1>
           <button 
-            @click="toggleDarkMode" 
-            class="ml-6 p-3 bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl shadow-lg border border-white/20 dark:border-slate-700/20 hover:scale-110 transition-all duration-300 group hover:rotate-180 animate-pulse-glow"
-            title="Wissel thema"
+          class="ml-6 p-3 bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl shadow-lg border border-white/20 dark:border-slate-700/20 hover:scale-110 transition-all duration-300 group hover:rotate-180"
+          title="Wissel thema"
+          @click="toggleDarkMode" 
           >
-            <div v-if="isDark" class="text-2xl animate-bounce">🌙</div>
-            <div v-else class="text-2xl animate-bounce">☀️</div>
+            <div v-if="isDark" class="text-2xl">🌙</div>
+            <div v-else class="text-2xl">☀️</div>
           </button>
         </div>
 
         <!-- Add new todo form -->
         <form @submit.prevent="addTodo" class="mb-8">
-          <div class="flex gap-3 p-6 bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 dark:border-slate-700/20 animate-float">
+          <div class="flex gap-3 p-6 bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl shadow-xl border border-white/20 dark:border-slate-700/20">
             <input 
               v-model="newTodoText" 
               type="text" 
-              placeholder="Voeg een nieuwe taak toe..." 
+              placeholder="Taakje toevoegen..." 
               class="flex-1 px-4 py-3 bg-white/50 dark:bg-slate-700/50 border border-gray-200/50 dark:border-slate-600/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-400/50 focus:border-transparent transition-all duration-300 placeholder:text-gray-400 dark:placeholder:text-slate-400 text-gray-800 dark:text-slate-200"
               required
             >
             <button 
               type="submit" 
-              class="px-8 py-3 bg-gradient-to-r from-cyan-500 to-teal-600 dark:from-cyan-400 dark:to-teal-500 text-white rounded-xl hover:from-cyan-600 hover:to-teal-700 dark:hover:from-cyan-300 dark:hover:to-teal-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/50 transition-all duration-300 shadow-lg hover:shadow-2xl transform hover:scale-110 font-medium animate-pulse-glow group"
+              class="px-8 py-3 bg-gradient-to-r from-cyan-500 to-teal-600 dark:from-cyan-400 dark:to-teal-500 text-white rounded-xl hover:from-cyan-600 hover:to-teal-700 dark:hover:from-cyan-300 dark:hover:to-teal-400 focus:outline-none focus:ring-2 focus:ring-cyan-400/50 transition-all duration-300 shadow-lg hover:shadow-2xl transform hover:scale-110 font-medium group"
             >
               <span class="group-hover:animate-spin inline-block">➕</span>
             </button>
@@ -40,17 +40,17 @@
         <!-- Te Doen (Incomplete) Section -->
         <div class="mb-10">
           <div class="flex items-center gap-3 mb-6">
-            <div class="w-10 h-10 bg-gradient-to-r from-amber-400 to-orange-500 dark:from-amber-300 dark:to-orange-400 rounded-full flex items-center justify-center shadow-lg animate-pulse">
+            <div class="w-10 h-10 bg-gradient-to-r from-amber-400 to-orange-500 dark:from-amber-300 dark:to-orange-400 rounded-full flex items-center justify-center shadow-lg">
               <span class="text-white text-sm font-bold">{{ incompleteTodos.length }}</span>
             </div>
-            <h2 class="text-2xl font-bold text-gray-700 dark:text-slate-300">Te Doen</h2>
+            <h2 class="text-2xl font-bold text-gray-700 dark:text-slate-300">Uit te voeren</h2>
           </div>
           <div class="space-y-4">
             <div 
               v-for="todo in incompleteTodos" 
               :key="todo.id" 
-              @click="toggleTodo(todo.id)"
               class="group cursor-pointer flex items-center p-6 bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-2xl shadow-lg border border-white/20 dark:border-slate-700/20 transition-all duration-500 hover:shadow-2xl hover:scale-[1.03] hover:bg-white/90 dark:hover:bg-slate-800/90 todo-item transform hover:rotate-1 active:scale-95"
+              @click="toggleTodo(todo.id)"
             >
               <input 
                 type="checkbox" 
@@ -58,12 +58,21 @@
                 class="mr-5 w-7 h-7 text-cyan-600 dark:text-cyan-400 rounded-xl focus:ring-2 focus:ring-cyan-400/50 transition-all duration-300 checkbox-custom pointer-events-none"
                 readonly
               >
-              <span class="flex-1 text-gray-800 dark:text-slate-200 font-medium group-hover:text-gray-900 dark:group-hover:text-slate-100 transition-colors text-lg">{{ todo.text }}</span>
-              <div class="w-4 h-4 bg-gradient-to-r from-amber-400 to-orange-500 dark:from-amber-300 dark:to-orange-400 rounded-full opacity-60 group-hover:opacity-100 transition-all duration-300 group-hover:animate-ping"></div>
+                <span class="flex-1 text-gray-800 dark:text-slate-200 font-medium group-hover:text-gray-900 dark:group-hover:text-slate-100 transition-colors text-lg">
+                  {{ todo.text }}
+                </span>
+                <button 
+                title="Verwijder taak"
+                class="w-10 h-10 bg-red-100/90 hover:bg-red-200/90 text-red-600 hover:text-red-800 rounded-full transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100 hover:scale-125 transform hover:rotate-12"
+                @click.stop="deleteTodo(todo.id)" 
+                >
+                  🗑️
+                </button>
             </div>
+
             <div v-if="incompleteTodos.length === 0" class="text-center py-16 celebration">
               <div class="text-8xl mb-6 animate-bounce">🎉</div>
-              <div class="text-2xl font-bold text-gray-600 dark:text-slate-400 mb-3 animate-pulse">Fantastisch!</div>
+              <div class="text-2xl font-bold text-gray-600 dark:text-slate-400 mb-3 animate-pulse">Lekker jongen!</div>
               <div class="text-lg text-gray-500 dark:text-slate-500">Alle taken zijn voltooid!</div>
             </div>
           </div>
@@ -81,8 +90,8 @@
             <div 
               v-for="todo in completedTodos" 
               :key="todo.id" 
-              @click="toggleTodo(todo.id)"
               class="group cursor-pointer flex items-center p-6 bg-gradient-to-r from-emerald-400/90 to-green-500/90 dark:from-emerald-600/80 dark:to-green-700/80 backdrop-blur-sm rounded-2xl shadow-xl border border-emerald-300/50 dark:border-emerald-500/30 transition-all duration-700 animate-slide-down hover:shadow-2xl hover:scale-[1.03] transform hover:-rotate-1 active:scale-95"
+              @click="toggleTodo(todo.id)"
             >
               <input 
                 type="checkbox" 
@@ -91,11 +100,10 @@
                 readonly
               >
               <span class="flex-1 text-white dark:text-emerald-50 font-medium group-hover:text-emerald-50 transition-colors text-lg">{{ todo.text }}</span>
-              <div class="w-4 h-4 bg-white/80 rounded-full opacity-80 group-hover:opacity-100 transition-all duration-300 group-hover:animate-ping mr-4"></div>
               <button 
-                @click.stop="deleteTodo(todo.id)" 
-                title="Verwijder taak"
-                class="w-10 h-10 bg-red-100/90 hover:bg-red-200/90 text-red-600 hover:text-red-800 rounded-full transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100 hover:scale-125 transform hover:rotate-12"
+              title="Verwijder taak"
+              class="w-10 h-10 bg-red-100/90 hover:bg-red-200/90 text-red-600 hover:text-red-800 rounded-full transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100 hover:scale-125 transform hover:rotate-12"
+              @click.stop="deleteTodo(todo.id)" 
               >
                 🗑️
               </button>
@@ -108,7 +116,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 
 // Reactive data
 const newTodoText = ref('')
@@ -155,13 +163,16 @@ const toggleTodo = (id) => {
 }
 
 const deleteTodo = (id) => {
-  todos.value = todos.value.filter(t => t.id !== id)
+  if(confirm('Ben je zeker?')) 
+    todos.value = todos.value.filter(t => t.id !== id)
 }
 
 const toggleDarkMode = () => {
   isDark.value = !isDark.value
-  localStorage.setItem('darkMode', isDark.value.toString())
+  localStorage.setItem('darkMode', isDark.value)
 }
+
+// console.log(localStorage)
 </script>
 
 <style scoped>
