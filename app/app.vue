@@ -120,6 +120,7 @@
 
 <script setup>
 import { computed, onMounted, ref } from 'vue'
+import swal from 'sweetalert2'
 
 // Reactive data
 const newTodoText = ref('')
@@ -143,6 +144,12 @@ const completedTodos = computed(() =>
 onMounted(() => {
   // Check for saved theme preference or default to light mode
   isDark.value = localStorage.getItem('darkMode') === 'true'
+})
+
+swal.fire({
+  title: 'Lalala',
+  text: 'wss niet',
+  icon: 'question',
 })
 
 // Methods
