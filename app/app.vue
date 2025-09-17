@@ -64,13 +64,10 @@
                 <span class="flex-1 text-gray-800 dark:text-slate-200 font-medium group-hover:text-gray-900 dark:group-hover:text-slate-100 transition-colors text-lg">
                   {{ todo.text }}
                 </span>
-                <button 
-                title="Verwijder taak"
-                class="w-10 h-10 bg-red-100/90 hover:bg-red-200/90 text-red-600 hover:text-red-800 rounded-full transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100 hover:scale-125 transform hover:rotate-12"
-                @click.stop="deleteTodo(todo.id)" 
-                >
-                  🗑️
-                </button>
+                <DeleteButton
+                  :id="todo.id"
+                  @deleteTodo="deleteTodo"
+                />
             </div>
 
             <div v-if="incompleteTodos.length === 0" class="text-center py-16 celebration">
