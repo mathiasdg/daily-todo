@@ -42,12 +42,12 @@
 
         <!-- Te Doen (Incomplete) Section -->
         <div class="mb-10">
-          <div class="flex items-center gap-3 mb-6">
-            <div class="w-10 h-10 bg-gradient-to-r from-amber-400 to-orange-500 dark:from-amber-300 dark:to-orange-400 rounded-full flex items-center justify-center shadow-lg">
-              <span class="text-white text-sm font-bold">{{ incompleteTodos.length }}</span>
-            </div>
-            <h2 class="text-2xl font-bold text-gray-700 dark:text-slate-300">Uit te voeren</h2>
-          </div>
+          <TitleCard 
+            :aantal="incompleteTodos.length"
+          kleurPallet="oranje"
+          >
+            Uit te voeren
+          </TitleCard>
           <div class="space-y-4">
             <div 
               v-for="todo in incompleteTodos" 
@@ -83,12 +83,12 @@
 
         <!-- Voltooid (Completed) Section -->
         <div v-if="completedTodos.length > 0">
-          <div class="flex items-center gap-3 mb-6">
-            <div class="w-10 h-10 bg-gradient-to-r from-emerald-400 to-green-500 dark:from-emerald-300 dark:to-green-400 rounded-full flex items-center justify-center shadow-lg animate-pulse">
-              <span class="text-white text-sm font-bold">{{ completedTodos.length }}</span>
-            </div>
-            <h2 class="text-2xl font-bold text-emerald-600 dark:text-emerald-400">Voltooid</h2>
-          </div>
+          <TitleCard 
+            :aantal="completedTodos.length"
+            kleurPallet="groen"
+          >
+            Voltooid
+          </TitleCard>
           <div class="space-y-4">
             <div 
               v-for="todo in completedTodos" 
@@ -119,68 +119,67 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref } from 'vue'
-import swal from 'sweetalert2'
+import swal from "sweetalert2";
 
 // Reactive data
-const newTodoText = ref('')
-const isDark = ref(false)
+const newTodoText = ref("");
+const isDark = ref(false);
 const todos = ref([
-  { id: 1, text: 'Boodschappen doen', completed: false },
-  { id: 2, text: 'E-mails beantwoorden', completed: false },
-  { id: 3, text: 'Sportoefeningen doen', completed: true },
-])
+	{ id: 1, text: "Boodschappen doen", completed: false },
+	{ id: 2, text: "E-mails beantwoorden", completed: false },
+	{ id: 3, text: "Sportoefeningen doen", completed: true },
+]);
 
 // Computed properties
-const incompleteTodos = computed(() => 
-  todos.value.filter(todo => !todo.completed)
-)
+const incompleteTodos = computed(() =>
+	todos.value.filter((todo) => !todo.completed),
+);
 
-const completedTodos = computed(() => 
-  todos.value.filter(todo => todo.completed)
-)
+const completedTodos = computed(() =>
+	todos.value.filter((todo) => todo.completed),
+);
 
 // Dark mode setup
 onMounted(() => {
-  // Check for saved theme preference or default to light mode
-  isDark.value = localStorage.getItem('darkMode') === 'true'
-})
+	// Check for saved theme preference or default to light mode
+	isDark.value = localStorage.getItem("darkMode") === "true";
+});
 
-swal.fire({
-  title: 'Lalala',
-  text: 'wss niet',
-  icon: 'question',
-})
+// swal.fire({
+//   title: 'Lalala',
+//   text: 'wss niet',
+//   icon: 'question',
+// })
 
 // Methods
 const addTodo = () => {
-  if (newTodoText.value.trim()) {
-    const newTodo = {
-      id: Date.now(),
-      text: newTodoText.value.trim(),
-      completed: false
-    }
-    todos.value.push(newTodo)
-    newTodoText.value = ''
-  }
-}
+	if (newTodoText.value.trim()) {
+		const newTodo = {
+			id: Date.now(),
+			text: newTodoText.value.trim(),
+			completed: false,
+		};
+		todos.value.push(newTodo);
+		newTodoText.value = "";
+	}
+};
 
 const toggleTodo = (id) => {
-  const todo = todos.value.find(t => t.id === id)
-  if (todo) {
-    todo.completed = !todo.completed
-  }
-}
+	const todo = todos.value.find((t) => t.id === id);
+	if (todo) {
+		todo.completed = !todo.completed;
+	}
+};
 
 const deleteTodo = (id) => {
-  if(confirm('Ben je zeker?')) 
-    todos.value = todos.value.filter(t => t.id !== id)
-}
+	if (confirm("Ben je zeker?"))
+		todos.value = todos.value.filter((t) => t.id !== id);
+};
 
 const toggleDarkMode = () => {
-  isDark.value = !isDark.value
-  localStorage.setItem('darkMode', isDark.value)
-}
+	isDark.value = !isDark.value;
+	localStorage.setItem("darkMode", isDark.value);
+};
 
 // console.log(localStorage)
 </script>
