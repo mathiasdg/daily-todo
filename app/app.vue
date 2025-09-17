@@ -103,13 +103,10 @@
                 readonly
               >
               <span class="flex-1 text-white dark:text-emerald-50 font-medium group-hover:text-emerald-50 transition-colors text-lg">{{ todo.text }}</span>
-              <button 
-              title="Verwijder taak"
-              class="w-10 h-10 bg-red-100/90 hover:bg-red-200/90 text-red-600 hover:text-red-800 rounded-full transition-all duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100 hover:scale-125 transform hover:rotate-12"
-              @click.stop="deleteTodo(todo.id)" 
-              >
-                🗑️
-              </button>
+              <DeleteButton
+                :id="todo.id"
+                @deleteTodo="deleteTodo"
+              />
             </div>
           </div>
         </div>
@@ -119,7 +116,7 @@
 </template>
 
 <script setup>
-import swal from "sweetalert2";
+import Swal from "sweetalert2";
 
 // Reactive data
 const newTodoText = ref("");
@@ -145,12 +142,6 @@ onMounted(() => {
 	isDark.value = localStorage.getItem("darkMode") === "true";
 });
 
-// swal.fire({
-//   title: 'Lalala',
-//   text: 'wss niet',
-//   icon: 'question',
-// })
-
 // Methods
 const addTodo = () => {
 	if (newTodoText.value.trim()) {
@@ -172,8 +163,27 @@ const toggleTodo = (id) => {
 };
 
 const deleteTodo = (id) => {
-	if (confirm("Ben je zeker?"))
-		todos.value = todos.value.filter((t) => t.id !== id);
+	Swal.fire({
+		title: "Ben je zeker?",
+		showDenyButton: true,
+		showCancelButton: false,
+		confirmButtonText: "Ja",
+		denyButtonText: "Nee",
+	}).then((result) => {
+		if (result.isConfirmed) {
+			Swal.fire({
+				icon: "success",
+				title: "Taakje verwijderd",
+				toast: true,
+				position: "bottom-end",
+				iconColor: "green",
+				showConfirmButton: false,
+				timer: 1111,
+				timerProgressBar: true,
+			});
+			todos.value = todos.value.filter((t) => t.id !== id);
+		}
+	});
 };
 
 const toggleDarkMode = () => {
