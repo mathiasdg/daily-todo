@@ -1,12 +1,20 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
-  devtools: { enabled: true },
+  devtools: { enabled: false },
 
   modules: [
     '@nuxt/eslint',
     '@nuxt/fonts',
     '@nuxt/icon',
     '@nuxtjs/tailwindcss'
-  ]
+  ],
+
+  nitro: {
+    static: true,
+    output: {
+      publicDir: '../dist'
+    }
+  },
+  ssr: true
 })
